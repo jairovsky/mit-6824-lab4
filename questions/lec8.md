@@ -1,0 +1,5 @@
+### One use of Zookeeper is as a fault-tolerant lock service (see the section "Simple locks" on page 6). Why isn't possible for two clients to acquire the same lock? In particular, how does Zookeeper decide if a client has failed and it can give the client's locks to other clients?
+
+Znodes have a version number which can be used for conditional updates. If two
+clients try to modify a znode at the same time with version=123, only one will
+succeed and bump the version to 124.
